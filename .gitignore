@@ -69,3 +69,14 @@ MUJOCO_LOG.TXT
 # in .env.local, which takes precedence and is not committed.
 .env.local
 .claude/launch.json
+
+# Generated media: replays, overlays, previews (videos and images)
+replay*/
+*.mp4
+tasks/jumper/gesture_cheer/media/preview/
+
+# Local scratch
+.pip-tmp/
+.pytest-tmp*/
+.pytest-bt/
+deploy/fsm/target*/

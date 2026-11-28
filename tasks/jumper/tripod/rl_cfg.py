@@ -65,8 +65,33 @@ def agent_cfg() -> RslRlOnPolicyRunnerCfg:
         # that noise and so falls mechanically whether or not the deployed
         # deterministic policy got worse. Establish that first -- replay two
         # checkpoints with `play.py`, which is deterministic -- then tune.
+        # [mjrl] reason: 0.01 -> 0.02 for the CPU probe on a 6-core Mac. With
+        # 256 envs the policy's mean_std had fallen 0.93 -> 0.69 by iteration 240
+        # while tracking stayed at the standing-still optimum; the walk in this
+        # repo's own logs only appears around iteration 4766, which this machine
+        # cannot reach inside a session unless exploration keeps some width. The
+        # repo value is 0.01 -- revert before comparing against shipped numbers.
+        # [mjrl] 0.02 -> 0.01 (the repo's own value). The elevated coefficient did
+        # its job on the cold start -- mean_std held at ~0.70 instead of collapsing
+        # to 0.69 and the gait appeared inside 1500 iterations. Once the gait
+        # exists it only injects noise: on the resumed run mean_std climbed
+        # 0.585 -> 0.620 in 250 iterations, track_linear fell 1.25 -> 0.46 and
+        # Train/mean_reward 59 -> 37, which is the failure the note above
+        # describes. Exploration width is a cold-start instrument, not a setting.
         entropy_coef=0.01,
-        learning_rate=1.0e-3,
+        # [mjrl] adaptive -> fixed, and 1e-3 -> 2e-4. `schedule="adaptive"`
+        # divides the rate by 1.5 every update whose KL exceeds 2 * desired_kl
+        # (0.02 here) and never raises it back except by 1.5 steps. On this task
+        # that pinned the rate to its 1e-5 floor for 708 of the first 1500
+        # iterations -- including iteration 0 -- so the run that produced the
+        # current checkpoint learned at 10-100x smaller steps than configured.
+        # Resuming then inherited that floored rate from the optimizer state
+        # (`PPO.load` sets `self.learning_rate` from `param_groups[0]["lr"]`)
+        # and could not correct itself. A fixed 2e-4 keeps the step size
+        # predictable; the checkpoint's own optimizer lr is patched to match, so
+        # the resume does not inherit 3.4e-5.
+        learning_rate=2.0e-4,
+        schedule="fixed",
         desired_kl=0.01,
         gamma=0.99,
         lam=0.95,

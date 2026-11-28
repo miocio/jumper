@@ -53,6 +53,15 @@ def env_cfg(asset: Path | None = None, play: bool = False) -> ManagerBasedRlEnvC
         play=play,
         gait_reward=tripod_gait,
         gait_name="tripod",
+        # [mjrl] reason: CPU probe on a 6-core Mac -- 256 envs, ~2000 samples/s,
+        # 18x fewer samples per iteration than the 4096-env GPU runs the defaults
+        # were tuned on. At iteration 240 the policy had already locked into the
+        # "stand still" optimum documented in `common/velocity_env.py`
+        # (`track_linear_velocity` 0.0003/step, `tripod_gait` exactly 0). The gait
+        # term is the only reward with gradient before the body moves, so it is
+        # doubled here to make stepping pay earlier; 1.0 is the repo value. Revert
+        # to 1.0 for any run meant to be comparable with the shipped numbers.
+        gait_weight=2.0,
         # The two halves of the "stand still" barrier, named rather than
         # inherited. Measured on a policy that genuinely never moved: `pose` paid
         # +0.75 for joints staying at home while `action_rate_l2` charged -0.95

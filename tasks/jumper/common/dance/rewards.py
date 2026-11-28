@@ -180,6 +180,7 @@ def motion_joint_pos_error_exp(
     env: ManagerBasedRlEnv,
     command_name: str,
     std: float,
+    joint_indices: tuple[int, ...] | None = None,
 ) -> torch.Tensor:
     """Track the choreography in **joint space**, as `exp(-mean_sq_error / std^2)`.
 
@@ -207,9 +208,16 @@ def motion_joint_pos_error_exp(
 
     The kernel and its shape are mjlab's, so the two sets of terms compose
     without a second convention.
+
+    `joint_indices` (added for `jumper.gesture_cheer`) restricts the mean to a
+    subset of joints. Default None is the original all-22 behaviour: a gesture
+    whose whole point is the two claws can then add a second, focused term
+    without the ten arm channels being diluted by the twelve leg channels.
     """
     command = _motion(env, command_name)
     error = torch.square(command.joint_pos - command.robot_joint_pos)
+    if joint_indices is not None:
+        error = error[:, list(joint_indices)]
     return torch.exp(-error.mean(dim=-1) / std**2)
 
 
