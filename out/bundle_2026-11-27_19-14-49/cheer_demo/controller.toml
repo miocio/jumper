@@ -1,0 +1,128 @@
+# Composed by scripts/deploy.py from manifests.json and cheer_demo.controller.toml.
+# The modes, the keys and the buttons come from the manifest; everything
+# else is cheer_demo.controller.toml's. Editing this file edits neither.
+# The state machine for the cheer demo bundle -- the jumper bundle's, cut down
+# to the three modes this bundle has: locomotion, and the two gestures.
+#
+# `manifests.json` owns which modes exist, where each one came from and which
+# key reaches it. This file owns everything else: the cascade, the safety
+# limits, and states that run no model. The numbers are the jumper bundle's,
+# value for value -- the same robot, the same control rate, and the same
+# argument for each of them lives in jumper.controller.toml.
+#
+# One edit is measured, not copied: the tilt margin list gains the cheer. The
+# cheer clip's own authoring run measured a maximum tilt of 9.1 degrees over
+# its 440 frames, and the trained policy's clean replay (2026-11-27) leaned
+# 9.2 degrees -- the same margin every other gesture here keeps.
+
+[fsm]
+initial_state = "locomotion"
+warm_start_ref = "locomotion"
+safe_state = "safe"
+
+# One mode latched at a time: the last switch pressed is the mode.
+exclusive = true
+
+# Radians of tilt before the cascade drops to `safe`. 50 degrees, chosen, not
+# measured -- jumper.controller.toml has the argument. The bundle's motions
+# stay far inside it: hello 7.9 deg, cheer 9.2 deg (measured on the trained
+# policy's clean replay), walking ~0.
+tilt_limit = 0.873
+
+# Feedback older than this is not feedback. 100 ms is five control periods at
+# 50 Hz.
+state_timeout_ms = 100
+
+# The operator going away must not leave a mode latched.
+command_timeout_ms = 500
+
+# Both hand-offs wait on the **measured pose**, never a timer.
+mode_switch_ramp_s = 1.0
+pose_reach_tol = 0.10
+warm_start_duration_s = 2.0
+# The ramp's own PD, in the servo firmware's units -- jumper.controller.toml
+# measured 15 / 0.8 with `play --app` (2026-09-28); 0.15 / 0.01 put the base
+# on the floor during a switch.
+ramp_kp = 15.0
+ramp_kd = 0.8
+
+# Same-click window for a manifest's `on` gestures.
+click_window_ms = 300
+
+# Holds whatever pose it was in, with damping only. Runs no model, so it is
+# where a missing, unloadable or misbehaving policy ends up.
+[[fsm.state]]
+name = "safe"
+hold_current = true
+kd = 0.01
+
+# The cascade: safety first, then the operator's asks, then the fallback.
+
+[[fsm.rule]]
+when = "feedback_stale"
+enter = "safe"
+
+[[fsm.rule]]
+when = "tilted"
+enter = "safe"
+
+# Out of `safe` only by the operator's initial state, and only once feedback is
+# back -- the two rules above are ahead of this one.
+[[fsm.rule]]
+when = "in_state:safe"
+enter = "@initial"
+
+# The two gestures: recordings that end by themselves and hand back to
+# locomotion when they do -- `Controller::take_completed`, same as the dances.
+[[fsm.rule]]
+when = "button:gesture_hello"
+enter = "gesture_hello"
+
+[[fsm.rule]]
+when = "button:gesture_cheer"
+enter = "gesture_cheer"
+
+# The last rule must be `always`: a cascade that can fall through the bottom
+# has no defined behaviour, and the crate refuses to load one that does.
+[[fsm.rule]]
+when = "always"
+enter = "locomotion"
+
+[[fsm.button]]
+name = "gesture_cheer"
+key = "key_2"
+on = "toggle"
+from = ["locomotion"]
+
+[[fsm.button]]
+name = "gesture_cheer"
+key = "keypad_2"
+on = "toggle"
+from = ["locomotion"]
+
+[[fsm.button]]
+name = "gesture_hello"
+key = "key_1"
+on = "toggle"
+from = ["locomotion"]
+
+[[fsm.button]]
+name = "gesture_hello"
+key = "keypad_1"
+on = "toggle"
+from = ["locomotion"]
+
+[[fsm.state]]
+name = "gesture_cheer"
+model = "gesture_cheer.onnx"
+task = "jumper.gesture_cheer"
+
+[[fsm.state]]
+name = "gesture_hello"
+model = "gesture_hello.onnx"
+task = "jumper.gesture_hello"
+
+[[fsm.state]]
+name = "locomotion"
+model = "locomotion.onnx"
+task = "jumper.posture"

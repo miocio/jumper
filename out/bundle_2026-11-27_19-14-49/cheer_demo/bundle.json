@@ -1,0 +1,167 @@
+{
+  "schema": "kk-policy-bundle/1",
+  "runtimes": {
+    "web": {
+      "model": "onnx",
+      "glue": "runtime/web/controller.js",
+      "wasm": "runtime/web/controller.wasm",
+      "tool": "scripts/deploy.py",
+      "cargo": "build --release --target wasm32-unknown-unknown --no-default-features --features web",
+      "wasmBindgen": "wasm-bindgen 0.2.128",
+      "commit": "198686eac0d188815d0943e9fee50de415edc80a",
+      "unverifiedByTheConsumer": "A consumer's own controller is held against its own implementation by a parity test. This one is not held against anything: it arrived with the upload. A consumer that runs it should say so where the person can see it."
+    },
+    "mjlab": {
+      "model": "onnx",
+      "extensions": {
+        "macosx-11.0-arm64": {
+          "file": "runtime/mjlab/macosx-11.0-arm64/controller.so",
+          "abi": "abi3-py310"
+        }
+      },
+      "commit": "198686eac0d188815d0943e9fee50de415edc80a",
+      "note": "The same source as the wasm, built for a host that imports it. Platform-specific: `abi3` frees it from the Python version, not from the machine, so it is keyed by platform: the build machine's, and win-amd64 and macosx-universal2, cross-built. macOS is keyed without a version and the one file carries arm64 and x86_64."
+    }
+  },
+  "fsm": "controller.toml",
+  "modes": {
+    "gesture_cheer": {
+      "models": {
+        "onnx": "models/gesture_cheer.onnx"
+      },
+      "contract": "gesture_cheer.json",
+      "observation": 209,
+      "action": 22,
+      "trajectory": "cheer.motion.trajectory.json"
+    },
+    "gesture_hello": {
+      "models": {
+        "onnx": "models/gesture_hello.onnx"
+      },
+      "contract": "gesture_hello.json",
+      "observation": 209,
+      "action": 22,
+      "trajectory": "hello.motion.trajectory.json"
+    },
+    "locomotion": {
+      "models": {
+        "onnx": "models/locomotion.onnx"
+      },
+      "contract": "locomotion.json",
+      "observation": 415,
+      "action": 20
+    }
+  },
+  "notes": [
+    "no Windows runtime for play: nothing has cross-built controller-win-amd64.pyd. bash deploy/fsm/docker-build.sh build --release --target x86_64-pc-windows-gnu --no-default-features --features py -- then build this bundle again.",
+    "no macOS runtime for play: nothing has cross-built controller-macosx-universal2.so. bash deploy/fsm/docker-build.sh zigbuild --release --target universal2-apple-darwin --no-default-features --features py -- then build this bundle again.",
+    "no board runtime: nothing has cross-built controller. bash deploy/fsm/docker-build.sh -- then build this bundle again.",
+    "gesture_cheer: its contract has no `controller` block, so a consumer falls back to its own key bindings. Re-export to carry the task's controls.yaml.",
+    "gesture_hello: its contract has no `controller` block, so a consumer falls back to its own key bindings. Re-export to carry the task's controls.yaml.",
+    "not ready for the board: gesture_cheer, gesture_hello, locomotion carry no .rknn, and the board runs them on a stub. deploy/convert/.venv/bin/python deploy/convert/onnx2rknn.py --bundle /Users/mio/projects/jumper/tasks/jumper/gesture_cheer/out/example; deploy/convert/.venv/bin/python deploy/convert/onnx2rknn.py --bundle /Users/mio/projects/jumper/tasks/jumper/gesture_hello/out/example; deploy/convert/.venv/bin/python deploy/convert/onnx2rknn.py --bundle /Users/mio/projects/jumper/tasks/jumper/posture/out/example -- then build this bundle again.",
+    "reference: 24 frames, 18 of them inferences (6 in warm start or ramp)"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 21199,
+      "sha256": "1efdb2c549d75db8e68069f6bb2c20f3f6d50310cfd2b9317f032ffa4952ac5e"
+    },
+    "cheer.motion.trajectory.json": {
+      "bytes": 178229,
+      "sha256": "d2ddb04d0c9c3e8bcff4e234cf3a472fa10024d64d0d853012277f98e268d0d2"
+    },
+    "controller.toml": {
+      "bytes": 3812,
+      "sha256": "da835441a68ccafbcd8f02653a237f9a197bb80dd766482201fab56004494194"
+    },
+    "gesture_cheer.json": {
+      "bytes": 7097,
+      "sha256": "7d51803562fd3951b1f23e5518f4a293cfe9b1f12c7610730fd05e308e11f4d6"
+    },
+    "gesture_hello.json": {
+      "bytes": 7095,
+      "sha256": "9aaf7f5f47eba2e0a92f7ed902287f65d9d5bad84ac75165d1380fe8b173bef9"
+    },
+    "hello.motion.trajectory.json": {
+      "bytes": 118828,
+      "sha256": "dcea71db6ccdad875f5d7c778555a5203fd49e510cb6bcaccfcfc46ee848d971"
+    },
+    "locomotion.json": {
+      "bytes": 14584,
+      "sha256": "6204effa319eba88e16b3d23bc1a8d005c59c3e0d074cac80f2ba233aab0e5d2"
+    },
+    "manual.en.json": {
+      "bytes": 5742,
+      "sha256": "5a111140003a3cb4f704412d2d52286032164ddb75906623a66db6c7c424b8cb"
+    },
+    "models/gesture_cheer.onnx": {
+      "bytes": 1129112,
+      "sha256": "c87f1f5ddb759341cbc6d7e39c7c96ed8d1b1dcc4a8639f31fcebfa37bf68cd7"
+    },
+    "models/gesture_hello.onnx": {
+      "bytes": 1129112,
+      "sha256": "64d17cd88f86063692a2276dbbf977c399f2ea018558b7b4d34b8f0bb1cecda8"
+    },
+    "models/locomotion.onnx": {
+      "bytes": 1552128,
+      "sha256": "a6e0864c425d0604dfa6f11a82ac9e17d5396858dbed3b7dfe70188dba1b02ef"
+    },
+    "reference.json": {
+      "bytes": 183501,
+      "sha256": "6be99880e35433c59088722ed0181ff0e7a09708d5f28c6971449de5f21d9da2"
+    },
+    "runtime/mjlab/macosx-11.0-arm64/controller.so": {
+      "bytes": 1654144,
+      "sha256": "151584e84cbcd953cec1d372db363978db64f8ca427344485b355b26f1578977"
+    },
+    "runtime/web/controller.js": {
+      "bytes": 29783,
+      "sha256": "dde2baa0c7ed5fa5de30e6d53128721959853929c29fa131f64de8100380e59e"
+    },
+    "runtime/web/controller.wasm": {
+      "bytes": 1356437,
+      "sha256": "06f1024487961f2b9cccc82a77f030a1746ffb6be8b3c420f33f9b7e39b15622"
+    }
+  },
+  "reference": "reference.json",
+  "manuals": {
+    "en": "manual.en.json"
+  },
+  "built_from": {
+    "locomotion": {
+      "task": "jumper.posture",
+      "from": "logs/jumper/jumper.posture/2026-09-29_11-14-01/model_74800.pt",
+      "export": "tasks/jumper/posture/out/example"
+    },
+    "gesture_hello": {
+      "task": "jumper.gesture_hello",
+      "from": "logs/jumper/jumper.gesture_hello/2026-09-29_16-38-37/model_999.pt",
+      "export": "tasks/jumper/gesture_hello/out/example",
+      "keys": {
+        "key": [
+          "key_1",
+          "keypad_1"
+        ],
+        "on": "toggle",
+        "from": [
+          "locomotion"
+        ]
+      }
+    },
+    "gesture_cheer": {
+      "task": "jumper.gesture_cheer",
+      "from": "logs/jumper/jumper.gesture_cheer/2026-11-27_18-23-52/model_2798.pt",
+      "export": "tasks/jumper/gesture_cheer/out/example",
+      "keys": {
+        "key": [
+          "key_2",
+          "keypad_2"
+        ],
+        "on": "toggle",
+        "from": [
+          "locomotion"
+        ]
+      }
+    }
+  }
+}

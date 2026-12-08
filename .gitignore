@@ -73,8 +73,17 @@ MUJOCO_LOG.TXT
 # Replay media is committed, not ignored: the walking replays (pre-training,
 # the 4499-iteration tripod run, and the final run), the cheer policy,
 # overlay and side-by-side comparisons, and the authored preview frames.
-# Training logs, checkpoints and built app bundles stay local: logs/ (1.7 GB),
-# out/, .ckpt/, *.pt, *.onnx above, and the scratch rules below.
+# Only the key trained artefacts are committed, force-added at their original
+# paths (`git add -f`) so a fresh clone can resume training, export and play
+# the app without moving anything:
+#   logs/jumper/jumper.tripod/2026-11-27_14-16-19/model_4498.pt (+ onnx/log/diff)
+#   logs/jumper/jumper.gesture_cheer/2026-11-27_18-23-52/model_2798.pt (+ onnx/log/diff)
+#   .ckpt/tripod-1499-lr2e-4/model_1499.pt  (LR-patched resume checkpoint)
+#   tasks/jumper/gesture_hello/out/example/, gesture_cheer/out/example/
+#   out/bundle_2026-11-27_19-14-49/  (the playable cheer_demo.app)
+# Everything else under logs/ (200 intermediate checkpoints, 1.7 GB), out/ and
+# .ckpt/ stays local: logs/, out/, .ckpt/, *.pt, *.onnx above, and the scratch
+# rules below.
 
 # Local scratch
 .pip-tmp/
