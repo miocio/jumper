@@ -1,0 +1,216 @@
+/Users/mio/projects/jumper/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/Users/mio/projects/jumper/rl/mjlab/scene/scene.py:66: UserWarning: Entity 'robot' has non-default <option> fields (integrator, timestep) that will not be propagated by MjSpec.attach(). Use MujocoCfg instead.
+  self._add_entities()
+WARNING: Attach conflict when attaching 'jumper' to 'mjlab scene', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.001, keeping parent value
+integrator: parent has 0 (default), child has 3, keeping parent value
+
+/Users/mio/projects/jumper/rl/mjrl/backend/native_sim.py:485: UserWarning: Attach conflict when attaching 'jumper' to 'mjlab scene', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.001, keeping parent value
+integrator: parent has 0 (default), child has 3, keeping parent value
+  full_model = spec.compile()
+/Users/mio/projects/jumper/rl/mjrl/backend/native_sim.py:607: UserWarning: Attach conflict when attaching 'jumper' to 'mjlab scene', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.001, keeping parent value
+integrator: parent has 0 (default), child has 3, keeping parent value
+  mj_model = spec.compile()
+[mjrl] backend=native device=cpu num_envs=1 threads=1 (auto)
+[mjrl] task=jumper.tripod model=/Users/mio/projects/jumper/assets/jumper/jumper.xml
+[mjrl] checkpoint logs/jumper/jumper.tripod/2026-11-26_18-49-06/model_0.pt
+[mjrl] replay commands: {'status': 'matched', 'source': 'checkpoint_curriculum', 'curriculum_level': 0, 'ranges': {'lin_vel_x': [-0.25, 0.25], 'lin_vel_y': [-0.25, 0.25], 'ang_vel_z': [-0.3, 0.3]}, 'resolved_ranges': {'lin_vel_x': [0.0, 0.0], 'lin_vel_y': [0.0, 0.0], 'ang_vel_z': [0.15, 0.15]}, 'fixed_body_command': [0.0, 0.0, 0.15]}
+[mjrl] physics 200 -> 1000 Hz (decimation 20); control stays 50 Hz
+[mjrl] obs-noise: training levels, from the task (actor: corruption False -> True)
+[mjrl]   actor: actuator_force, base_ang_vel, joint_pos, joint_vel, projected_gravity
+Warp 1.19.0 initialized:
+   CUDA not enabled in this build
+   Devices:
+     "cpu"      : "arm"
+   Kernel cache:
+     /Users/mio/Library/Caches/warp/1.19.0
+
++--------------------------------+
+|        Base Environment        |
++------------------------+-------+
+| Property               | Value |
++------------------------+-------+
+| Number of environments | 1     |
+| Environment device     | cpu   |
+| Environment seed       | None  |
+| Physics step-size      | 0.001 |
+| Environment step-size  | 0.02  |
++------------------------+-------+
+
+[INFO] <EventManager> contains 2 active terms.
++-------------------------------------+
+| Active Event Terms in Mode: 'reset' |
++--------+----------------------------+
+| Index  | Name                       |
++--------+----------------------------+
+|   0    | reset_base                 |
+|   1    | reset_robot_joints         |
++--------+----------------------------+
++---------------------------------------+
+| Active Event Terms in Mode: 'startup' |
++-----------+---------------------------+
+|   Index   | Name                      |
++-----------+---------------------------+
+|     0     | foot_friction             |
+|     1     | encoder_bias              |
+|     2     | base_com                  |
++-----------+---------------------------+
++-----------------------------+
+| Domain Randomization Fields |
++-------+---------------------+
+| Index | Field Name          |
++-------+---------------------+
+|   0   | geom_friction       |
+|   1   | body_ipos           |
+|   2   | body_subtreemass    |
+|   3   | dof_invweight0      |
+|   4   | body_invweight0     |
+|   5   | tendon_length0      |
+|   6   | tendon_invweight0   |
+|   7   | actuator_acc0       |
++-------+---------------------+
+
+[INFO] <CommandManager> contains 1 active terms.
++------------------------------------------+
+|           Active Command Terms           |
++-------+-------+--------------------------+
+| Index | Name  |           Type           |
++-------+-------+--------------------------+
+|   0   | twist | FixedBodyVelocityCommand |
++-------+-------+--------------------------+
+
+[INFO] <ActionManager> contains 1 active terms.
++---------------------------------+
+| Active Action Terms (shape: 20) |
++-------+-----------+-------------+
+| Index | Name      |   Dimension |
++-------+-----------+-------------+
+|   0   | joint_pos |          20 |
++-------+-----------+-------------+
+
+[INFO] <ObservationManager> contains 2 groups.
++------------------------------------------------------------+
+| Active Observation Terms in Group: 'actor' (shape: (411,)) |
++--------+------------------------+--------------------------+
+| Index  | Name                   |          Shape           |
++--------+------------------------+--------------------------+
+|   0    | base_ang_vel           |           (3,)           |
+|   1    | projected_gravity      |           (3,)           |
+|   2    | joint_pos              |    (100,)  ← 5×(20,)     |
+|   3    | joint_vel              |    (100,)  ← 5×(20,)     |
+|   4    | actions                |    (100,)  ← 5×(20,)     |
+|   5    | command                |           (3,)           |
+|   6    | actuator_force         |    (100,)  ← 5×(20,)     |
+|   7    | gait_phase             |           (2,)           |
++--------+------------------------+--------------------------+
++-------------------------------------------------------------+
+| Active Observation Terms in Group: 'critic' (shape: (594,)) |
++--------+--------------------------+-------------------------+
+| Index  | Name                     |          Shape          |
++--------+--------------------------+-------------------------+
+|   0    | base_lin_vel             |           (3,)          |
+|   1    | base_ang_vel             |           (3,)          |
+|   2    | projected_gravity        |           (3,)          |
+|   3    | joint_pos                |    (100,)  ← 5×(20,)    |
+|   4    | joint_vel                |    (100,)  ← 5×(20,)    |
+|   5    | actions                  |    (100,)  ← 5×(20,)    |
+|   6    | command                  |           (3,)          |
+|   7    | foot_height              |     (30,)  ← 5×(6,)     |
+|   8    | foot_air_time            |     (30,)  ← 5×(6,)     |
+|   9    | foot_contact             |     (30,)  ← 5×(6,)     |
+|   10   | foot_contact_forces      |     (90,)  ← 5×(18,)    |
+|   11   | actuator_force           |    (100,)  ← 5×(20,)    |
+|   12   | gait_phase               |           (2,)          |
++--------+--------------------------+-------------------------+
+
+[INFO] <TerminationManager> contains 2 active terms.
++------------------------------+
+|   Active Termination Terms   |
++-------+-----------+----------+
+| Index | Name      | Time Out |
++-------+-----------+----------+
+|   0   | time_out  |   True   |
+|   1   | fell_over |  False   |
++-------+-----------+----------+
+
+[INFO] <RewardManager> contains 20 active terms.
++-----------------------------------------+
+|           Active Reward Terms           |
++-------+------------------------+--------+
+| Index | Name                   | Weight |
++-------+------------------------+--------+
+|   0   | track_linear_velocity  |    2.0 |
+|   1   | track_angular_velocity |    2.0 |
+|   2   | upright                |    1.0 |
+|   3   | pose                   |    1.0 |
+|   4   | body_ang_vel           |    0.0 |
+|   5   | angular_momentum       |    0.0 |
+|   6   | dof_pos_limits         |   -1.0 |
+|   7   | action_rate_l2         |   -0.1 |
+|   8   | air_time               |    0.0 |
+|   9   | foot_clearance         |   -4.0 |
+|   10  | foot_swing_height      |   -3.0 |
+|   11  | foot_slip              |   -0.1 |
+|   12  | soft_landing           | -1e-05 |
+|   13  | standing_sway          |   -0.1 |
+|   14  | self_collisions        |  -0.25 |
+|   15  | body_tilt_rate         |  -0.05 |
+|   16  | tripod_gait            |    2.0 |
+|   17  | stance_load            |    0.5 |
+|   18  | stance_load_stand      |    2.0 |
+|   19  | stance_ground_gap      |   -0.5 |
++-------+------------------------+--------+
+
+[INFO] <NullCurriculumManager> (inactive)
+[INFO] <MetricsManager> contains 1 active terms.
++-------------------------+
+|   Active Metrics Terms  |
++-------+-----------------+
+| Index | Name            |
++-------+-----------------+
+|   0   | mean_action_acc |
++-------+-----------------+
+
+[INFO] <NullRecorderManager> (inactive)
+[mjrl] replay: 20 reward terms are not evaluated (nothing in a replay reads them)
+--------------------------------------------------------------------------------
+Resolved observation sets: 
+	 actor :  ('actor',)
+	 critic :  ('critic',)
+--------------------------------------------------------------------------------
+Actor Model: MLPModel(
+  (obs_normalizer): EmpiricalNormalization()
+  (distribution): GaussianDistribution()
+  (mlp): MLP(
+    (0): Linear(in_features=411, out_features=512, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=512, out_features=256, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=256, out_features=128, bias=True)
+    (5): ELU(alpha=1.0)
+    (6): Linear(in_features=128, out_features=64, bias=True)
+    (7): ELU(alpha=1.0)
+    (8): Linear(in_features=64, out_features=20, bias=True)
+  )
+)
+Critic Model: MLPModel(
+  (obs_normalizer): EmpiricalNormalization()
+  (mlp): MLP(
+    (0): Linear(in_features=594, out_features=512, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=512, out_features=256, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=256, out_features=128, bias=True)
+    (5): ELU(alpha=1.0)
+    (6): Linear(in_features=128, out_features=64, bias=True)
+    (7): ELU(alpha=1.0)
+    (8): Linear(in_features=64, out_features=1, bias=True)
+  )
+)
+[play]  38.8 fps   0.78x real time   speed 0.00 of 0.00 m/s   [play]  41.6 fps   0.83x real time   speed 0.00 of 0.00 m/s   [play]  42.3 fps   0.85x real time   speed 0.00 of 0.00 m/s   [play]  42.1 fps   0.84x real time   speed 0.00 of 0.00 m/s   [play]  43.5 fps   0.87x real time   speed 0.00 of 0.00 m/s   [play]  39.9 fps   0.80x real time   speed 0.00 of 0.00 m/s   [play]  43.4 fps   0.87x real time   speed 0.00 of 0.00 m/s   [play]  46.4 fps   0.93x real time   speed 0.00 of 0.00 m/s   [play]  39.5 fps   0.79x real time   speed 0.00 of 0.00 m/s   [play]  44.0 fps   0.88x real time   speed 0.00 of 0.00 m/s   [play]  37.5 fps   0.75x real time   speed 0.00 of 0.00 m/s   [play]  41.2 fps   0.82x real time   speed 0.00 of 0.00 m/s   [play]  38.4 fps   0.77x real time   speed 0.00 of 0.00 m/s   [play]  37.2 fps   0.74x real time   speed 0.00 of 0.00 m/s   [play]  43.2 fps   0.86x real time   speed 0.00 of 0.00 m/s   [play]  39.5 fps   0.79x real time   speed 0.00 of 0.00 m/s   [play]  44.6 fps   0.89x real time   speed 0.00 of 0.00 m/s   [play]  43.7 fps   0.87x real time   speed 0.00 of 0.00 m/s   [play]  41.2 fps   0.82x real time   speed 0.00 of 0.00 m/s   [play]  37.1 fps   0.74x real time   speed 0.00 of 0.00 m/s   [play]  38.2 fps   0.76x real time   speed 0.00 of 0.00 m/s   [play]  41.1 fps   0.82x real time   speed 0.00 of 0.00 m/s   [play]  44.0 fps   0.88x real time   speed 0.00 of 0.00 m/s   [play]  41.9 fps   0.84x real time   speed 0.00 of 0.00 m/s   [play]  40.9 fps   0.82x real time   speed 0.00 of 0.00 m/s   [play]  37.7 fps   0.75x real time   speed 0.00 of 0.00 m/s   [play]  41.5 fps   0.83x real time   speed 0.00 of 0.00 m/s   [play]  38.4 fps   0.77x real time   speed 0.00 of 0.00 m/s   
+[mjrl] reached --steps 600; stopping
+[mjrl] fixed-command evaluation /Users/mio/projects/jumper/replay0/turn.json
+[mjrl] video /Users/mio/projects/jumper/replay0/turn.mp4 (361 frames at 30 fps)

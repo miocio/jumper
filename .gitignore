@@ -70,10 +70,11 @@ MUJOCO_LOG.TXT
 .env.local
 .claude/launch.json
 
-# Generated media: replays, overlays, previews (videos and images)
-replay*/
-*.mp4
-tasks/jumper/gesture_cheer/media/preview/
+# Replay media is committed, not ignored: the walking replays (pre-training,
+# the 4499-iteration tripod run, and the final run), the cheer policy,
+# overlay and side-by-side comparisons, and the authored preview frames.
+# Training logs, checkpoints and built app bundles stay local: logs/ (1.7 GB),
+# out/, .ckpt/, *.pt, *.onnx above, and the scratch rules below.
 
 # Local scratch
 .pip-tmp/

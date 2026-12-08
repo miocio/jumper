@@ -1,0 +1,90 @@
+{
+  "schema": "fixed_body_command_evaluation/1",
+  "frame": "body",
+  "axes": [
+    "vx",
+    "vy",
+    "yaw_rate"
+  ],
+  "units": [
+    "m/s",
+    "m/s",
+    "rad/s"
+  ],
+  "command": [
+    0.0,
+    0.0,
+    0.75
+  ],
+  "command_ranges": {
+    "status": "matched",
+    "source": "checkpoint_curriculum",
+    "curriculum_level": 2,
+    "ranges": {
+      "lin_vel_x": [
+        -0.5,
+        0.5
+      ],
+      "lin_vel_y": [
+        -0.5,
+        0.5
+      ],
+      "ang_vel_z": [
+        -0.75,
+        0.75
+      ]
+    },
+    "resolved_ranges": {
+      "lin_vel_x": [
+        0.0,
+        0.0
+      ],
+      "lin_vel_y": [
+        0.0,
+        0.0
+      ],
+      "ang_vel_z": [
+        0.75,
+        0.75
+      ]
+    },
+    "fixed_body_command": [
+      0.0,
+      0.0,
+      0.75
+    ]
+  },
+  "control_steps": 600,
+  "num_envs": 1,
+  "simulated_seconds": 12.0,
+  "valid_samples": 600,
+  "excluded_reset_samples": 0,
+  "episode_resets": 0,
+  "episode_resets_per_env": [
+    0
+  ],
+  "sampling": "post-step body velocities; auto-reset states excluded; no warmup exclusion",
+  "actual_velocity_mean": [
+    0.009203192935771464,
+    -0.007893995445714003,
+    0.5144348211555432
+  ],
+  "mean_absolute_error": [
+    0.01760288186633261,
+    0.020173846271560856,
+    0.23868915324720244
+  ],
+  "root_mean_square_error": [
+    0.021384802899089145,
+    0.025696954385078633,
+    0.27854456667964345
+  ],
+  "mean_xy_tracking_error": 0.02899933402221139,
+  "task": "jumper.tripod",
+  "checkpoint": "/Users/mio/projects/jumper/logs/jumper/jumper.tripod/2026-11-26_18-49-06/model_1499.pt",
+  "physics_hz": 1000.0,
+  "control_hz": 50.0,
+  "control_dt": 0.02,
+  "observation_noise": true,
+  "scene": "task default"
+}

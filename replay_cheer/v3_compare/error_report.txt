@@ -1,0 +1,36 @@
+per-joint mean |error| (rad), 8.8 s clip, demo(meas) vs policy:
+overall mean 0.067 rad (3.9 deg), median 0.061
+  RR_J2  0.175 rad (10.0 deg)
+  LR_J2  0.147 rad (8.4 deg)
+  LR_J1  0.110 rad (6.3 deg)
+  RR_J1  0.096 rad (5.5 deg)
+  RF_J1  0.083 rad (4.7 deg)
+  RF_J0  0.078 rad (4.5 deg)
+  RF_J4  0.078 rad (4.5 deg)
+  LF_J1  0.067 rad (3.9 deg)
+  LF_J4  0.065 rad (3.7 deg)
+  LM_J1  0.064 rad (3.6 deg)
+  RF_J3  0.063 rad (3.6 deg)
+  LF_J0  0.058 rad (3.3 deg)
+  LF_J3  0.055 rad (3.1 deg)
+  RM_J1  0.052 rad (3.0 deg)
+  LF_J2  0.049 rad (2.8 deg)
+  RM_J2  0.048 rad (2.8 deg)
+  LR_J0  0.047 rad (2.7 deg)
+  LM_J2  0.043 rad (2.5 deg)
+  RF_J2  0.043 rad (2.4 deg)
+  RM_J0  0.025 rad (1.4 deg)
+  RR_J0  0.019 rad (1.1 deg)
+  LM_J0  0.019 rad (1.1 deg)
+
+base pitch (deg): demo -0.1..0.0, policy -0.2..0.0
+base x (m): demo -0.034..0.000, policy -0.047..0.003
+  t= 0.0- 1.0s mean joint err 0.054
+  t= 1.0- 2.0s mean joint err 0.047
+  t= 2.0- 3.0s mean joint err 0.142
+  t= 3.0- 4.0s mean joint err 0.062
+  t= 4.0- 5.0s mean joint err 0.063
+  t= 5.0- 6.0s mean joint err 0.070
+  t= 6.0- 7.0s mean joint err 0.066
+  t= 7.0- 8.0s mean joint err 0.054
+  t= 8.0- 8.8s mean joint err 0.043

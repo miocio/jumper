@@ -1,0 +1,19 @@
+{
+  "schema": "replay_info/1",
+  "task": "jumper.gesture_cheer",
+  "checkpoint": "/Users/mio/projects/jumper/logs/jumper/jumper.gesture_cheer/2026-11-27_15-57-31/model_1499.pt",
+  "physics_hz": 1000.0,
+  "control_hz": 50.0,
+  "control_dt": 0.02,
+  "observation_noise": true,
+  "control_steps": 700,
+  "scene": "task default",
+  "simulated_seconds": 14.0,
+  "supports_velocity_command": false,
+  "command_ranges": {
+    "status": "not_requested",
+    "source": "replay_task_config",
+    "curriculum_level": null,
+    "ranges": null
+  }
+}
